@@ -1,0 +1,44 @@
+-- moon.conkyrc — Widget de fases lunares para Conky (Fedora Linux)
+-- Instalar: sudo dnf install conky
+-- Ejecutar: conky -c ~/.config/conky/moon.conkyrc
+
+conky.config = {
+    alignment = 'top_right',
+    gap_x = 40,
+    gap_y = 60,
+
+    own_window = true,
+    own_window_type = 'dock',
+    own_window_transparent = true,    -- ventana invisible; lo visible es moon_bg.png
+    own_window_argb_visual = true,
+    own_window_argb_value = 0,
+    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+
+    -- Tamaño fijo: tiene que coincidir con moon_bg.png (380x165).
+    -- Si agregás texto más largo y no entra, agrandá la imagen y estos valores.
+    minimum_width = 380,
+    maximum_width = 380,
+    minimum_height = 185,
+
+    border_inner_margin = 0,   -- posicionamos todo a mano con ${goto}/-p, no hace falta margen automático
+    border_outer_margin = 0,
+
+    background = true,   -- se independiza de la terminal (sigue corriendo si la cerrás)
+    double_buffer = true,
+    update_interval = 3600,       -- refresca cada hora (la fase cambia lento)
+
+    use_xft = true,
+    font = 'DejaVu Sans:size=13',
+    default_color = 'E0E0E6',
+
+    draw_shades = false,
+    override_utf8_locale = true,
+};
+
+conky.text = [[
+${image /home/fernanda/.config/conky/moon_bg.png -p 0,0 -s 380x185}${execpi 3600 python3 $HOME/.config/conky/moon_widget.py --icono $HOME/.config/conky/moon_icon.png 110}${image /home/fernanda/.config/conky/moon_icon.png -p 20,30 -s 110x110}${voffset 29}${goto 148}${font DejaVu Sans:bold:size=15}${execpi 3600 python3 $HOME/.config/conky/moon_widget.py --field fase}${font}
+${voffset 10}${goto 148}${color e0e0e6}Iluminación: ${color deba6e}${execpi 3600 python3 $HOME/.config/conky/moon_widget.py --field iluminacion}${color e0e0e6}
+${goto 148}Signo actual: ${color deba6e}${font STIX Two Math:size=14}${execpi 3600 python3 $HOME/.config/conky/moon_widget.py --field simbolo_signo}${font} ${execpi 3600 python3 $HOME/.config/conky/moon_widget.py --field signo} ${execpi 3600 python3 $HOME/.config/conky/moon_widget.py --field grado_signo}${color e0e0e6}
+${goto 148}Próxima llena: ${color deba6e}${execpi 3600 python3 $HOME/.config/conky/moon_widget.py --field proxima_llena}${color e0e0e6}
+${goto 148}en ${color deba6e}${font STIX Two Math:size=14}${execpi 3600 python3 $HOME/.config/conky/moon_widget.py --field simbolo_signo_llena}${font} ${execpi 3600 python3 $HOME/.config/conky/moon_widget.py --field signo_llena} ${execpi 3600 python3 $HOME/.config/conky/moon_widget.py --field grado_llena}${color}
+]];

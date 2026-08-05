@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+
+# Generado en tiempo de ejecución por Conky cada hora, no es parte del código fuente
+conky/moon_icon.png

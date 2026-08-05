@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Moon Widget
+Comment=Widget de fases lunares
+Exec=conky -c /home/fernanda/.config/conky/moon.conkyrc
+X-GNOME-Autostart-enabled=true
+NoDisplay=false
